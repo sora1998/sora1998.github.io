@@ -4,9 +4,9 @@ collection: publications
 category: conferences
 permalink: /publication/2026-diffusion-exploration
 date: 2026-04-01
-venue: "COLM 2026 · Accepted"
-venue_source: "https://exlaw.github.io/"
-paperurl: "https://arxiv.org/abs/2604.00375"
+venue: "COLM 2026"
+venue_source: "https://colm.eventhosts.cc/Conferences/2026/AcceptedPapers"
+paperurl: "https://openreview.net/forum?id=yRzYJwEOYk"
 short_title: "Locally Confident, Globally Stuck"
 summary: "Explaining the quality–exploration trade-off in diffusion language models and improving it with a lookahead-corrected Metropolis–Hastings sampler."
 topic: "Reasoning & Reliability"
@@ -31,4 +31,4 @@ Low-confidence remasking can improve individual answers from diffusion language 
 ### Resources
 
 - [arXiv](https://arxiv.org/abs/2604.00375)
-- [COLM 2026 acceptance announcement](https://exlaw.github.io/)
+- [COLM 2026 paper · OpenReview](https://openreview.net/forum?id=yRzYJwEOYk)

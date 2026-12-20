@@ -36,4 +36,5 @@ Across nine datasets covering eight tissues, the paper reports a 7.1% accuracy i
 ### Resources
 
 - [arXiv](https://arxiv.org/abs/2602.13346)
-- [Code and web application](https://github.com/AnonymousGym/CellMaster)
+- [Code](https://github.com/AnonymousGym/CellMaster)
+- [Web application](https://github.com/AnonymousGym/CellMaster-UI)

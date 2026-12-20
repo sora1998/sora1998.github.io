@@ -6,6 +6,27 @@
 # Dates mark paper releases unless explicitly identified as website announcement dates.
 # Later acceptance updates are stated explicitly; acceptance dates are not inferred.
 
+# The date is the UserSim workshop event date, not an inferred acceptance date.
+# UserSim: https://usersim-workshop.github.io/papers.json
+# BiAlign: https://wannabeyourfriend.github.io/mind2dialogue/
+- date: "2026-12-12"
+  label: Workshop
+  text: >-
+    Our paper **Mind2Dialogue** was accepted to the **BiAlign and UserSim workshops at NeurIPS 2026** (non-archival)!
+  url: "https://sora1998.github.io/publication/2026-mind2dialogue"
+
+- date: "2026-11-30"
+  label: Publication
+  text: >-
+    Our paper **JARVIS-Bench** is now on arXiv!
+  url: "https://arxiv.org/abs/2611.40844"
+
+- date: "2026-10-31"
+  label: Preprint
+  text: >-
+    Our preprint **Skill++** is now on arXiv!
+  url: "https://arxiv.org/abs/2611.00544"
+
 # Website announcement date. The coauthor announced acceptance in September 2026:
 # https://shanglinwu.github.io/
 - date: "2026-10-22"
