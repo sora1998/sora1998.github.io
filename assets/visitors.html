@@ -52,12 +52,19 @@
     <script defer src="https://feed-pulse.com/api/embed/hit-counter.js?site_id=0e2a0d5b-128a-4222-a94f-1d14019fc956&amp;theme=ivory&amp;style=pill&amp;digits=1&amp;label=Page%20views"></script>
   </div>
   <script>
-    // Keep the footer collapsed when analytics is blocked.
-    new ResizeObserver(() => {
-      if (document.querySelector('canvas, [data-count]')) {
-        parent.postMessage({type: 'visitor-height', height: document.body.offsetHeight}, '*');
+    function reportSize() {
+      if (!document.querySelector('canvas') || !document.querySelector('[data-count]')) return;
+      parent.postMessage({type: 'visitor-height', height: document.body.offsetHeight}, '*');
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(reportSize).observe(document.body);
+    window.addEventListener('resize', reportSize);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.querySelector('canvas') || !document.querySelector('[data-count]')) {
+        parent.postMessage({type: 'visitor-unavailable'}, '*');
+        return;
       }
-    }).observe(document.body);
+      reportSize();
+    });
   </script>
 </body>
 </html>

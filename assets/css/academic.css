@@ -747,6 +747,11 @@ h1,h2,h3 {
   margin-left: 30px
 }
 
+#visitors {
+  margin-bottom: 24px;
+  position: relative
+}
+
 #visitor-slot iframe {
   display: block;
   width: 100%;
@@ -754,13 +759,62 @@ h1,h2,h3 {
 }
 
 #visitor-slot:not(.is-ready) {
-  height: 0;
-  overflow: hidden;
-  visibility: hidden
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden
 }
 
-#visitor-slot.is-ready {
-  margin-bottom: 24px
+#visitor-slot.is-ready + .visitor-fallback {
+  display: none
+}
+
+.visitor-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px 40px;
+  text-align: center;
+  min-height: 285px;
+  padding: 20px 0
+}
+
+.visitor-fallback img {
+  width: min(48%, 360px);
+  height: auto
+}
+
+.visitor-fallback h2 {
+  font: 30px/1.15 var(--serif);
+  letter-spacing: -.7px
+}
+
+.visitor-fallback p {
+  max-width: 30ch;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 12px auto 0
+}
+
+.visitor-fallback button {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  background: var(--soft-accent);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 7px 20px;
+  font-size: 14px
+}
+
+@media(max-width:739px) {
+  .visitor-fallback {
+    flex-direction: column-reverse;
+    min-height: 365px
+  }
+  .visitor-fallback img {
+    width: min(100%, 360px)
+  }
 }
 
 .site-footer {
