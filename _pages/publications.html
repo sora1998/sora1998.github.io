@@ -16,12 +16,24 @@ permalink: /publications/
 <p class="filter-status" aria-live="polite" data-enhancement hidden><span id="paper-count">{{ site.publications.size }} papers</span></p>
 <div class="publication-archive" id="publication-archive">
   {% assign papers = site.publications | sort: 'date' | reverse %}
-  {% assign previous_year = '' %}
-  {% for paper in papers %}
-    {% assign year = paper.date | date: '%Y' %}
-    {% if year != previous_year %}{% unless forloop.first %}</div></section>{% endunless %}<section class="publication-year" aria-labelledby="year-{{ year }}"><h2 id="year-{{ year }}">{{ year }}</h2><div class="paper-list">{% assign previous_year = year %}{% endif %}
-    {% include paper-card.html paper=paper %}
-    {% if forloop.last %}</div></section>{% endif %}
+  {% comment %}The conference year can differ from the first public release date.{% endcomment %}
+  {% capture years %}{% for paper in papers %}{% if paper.publication_year %}{{ paper.publication_year }}{% else %}{{ paper.date | date: '%Y' }}{% endif %},{% endfor %}{% endcapture %}
+  {% assign years = years | split: ',' | uniq | sort | reverse %}
+  {% for year in years %}
+    {% capture cards %}
+      {% for paper in papers %}
+        {% assign release_year = paper.date | date: '%Y' %}
+        {% assign paper_year = paper.publication_year | default: release_year | append: '' %}
+        {% if paper_year == year %}{% include paper-card.html paper=paper %}{% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign cards = cards | strip %}
+    {% if cards != empty %}
+      <section class="publication-year" aria-labelledby="year-{{ year }}">
+        <h2 id="year-{{ year }}">{{ year }}</h2>
+        <div class="paper-list">{{ cards }}</div>
+      </section>
+    {% endif %}
   {% endfor %}
 </div>
 <p class="empty-state" id="no-papers" hidden>No papers match your search. Try a different keyword or filter.</p>

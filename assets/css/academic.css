@@ -181,7 +181,7 @@ h1,h2,h3 {
   grid-template-columns: minmax(0,660px) minmax(280px,1fr);
   gap: 64px;
   align-items: center;
-  padding: 82px 0 80px
+  padding: 64px 0 52px
 }
 
 .eyebrow {
@@ -348,14 +348,16 @@ h1,h2,h3 {
 }
 
 .section {
-  padding: 60px 0;
+  --section-rail: clamp(176px,20vw,240px);
+  --section-gap: clamp(24px,2.8vw,32px);
+  padding: 42px 0;
   border-top: 1px solid var(--line)
 }
 
 .section-heading h2,.section-topline h2 {
-  font: 36px/1.18 var(--serif);
+  font: 32px/1.18 var(--serif);
   letter-spacing: -1px;
-  margin-top: 14px
+  margin-top: 10px
 }
 
 .section-heading .text-link {
@@ -374,28 +376,26 @@ h1,h2,h3 {
   margin-left: 8px
 }
 
-.research-section,.experience-section {
+.news-section,.research-section,.experience-section {
   display: grid;
-  grid-template-columns: 280px minmax(0,1fr);
-  gap: 45px
+  grid-template-columns: var(--section-rail) minmax(0,1fr);
+  align-items: start;
+  gap: var(--section-gap)
 }
 
-.research-section .section-heading {
+.section-heading {
   text-align: center
 }
 
 .news-section {
-  display: grid;
-  grid-template-columns: 210px minmax(0,1fr);
-  align-items: start;
-  gap: 38px
+  padding-block: 32px
 }
 
 .news-section .section-topline {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 18px;
+  gap: 12px;
   margin: 0;
   text-align: center
 }
@@ -441,13 +441,13 @@ h1,h2,h3 {
 }
 
 .news-scroll {
-  max-height: min(380px,65vh);
+  max-height: min(262px,65vh);
   min-width: 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #9fb5c9 transparent;
   scrollbar-gutter: stable;
-  padding: 16px 18px 16px 20px;
+  padding: 14px 20px;
   background: #eff4f9;
   border: 1px solid #d4e0eb;
   border-radius: 18px
@@ -474,6 +474,33 @@ h1,h2,h3 {
   gap: 22px;
   padding: 19px 0;
   border-bottom: 1px solid var(--line)
+}
+
+.news-scroll .news-item {
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding-block: 11px
+}
+
+.news-scroll .news-copy {
+  display: contents
+}
+
+.news-scroll .news-item time,.news-scroll .news-copy .news-source,.news-scroll .news-label {
+  margin: 0;
+  padding: 0;
+  line-height: 24px
+}
+
+.news-scroll .news-source {
+  grid-column: 3;
+  grid-row: 1
+}
+
+.news-scroll .news-copy p {
+  grid-column: 1 / -1;
+  line-height: 1.65
 }
 
 .news-item:first-child {
@@ -705,7 +732,7 @@ h1,h2,h3 {
   justify-content: space-between;
   align-items: center;
   gap: 32px;
-  margin: 20px 0 68px;
+  margin: 8px 0 48px;
   padding: 42px 45px;
   background: var(--soft-accent);
   border: 1px solid #d2e2ef;
@@ -969,10 +996,30 @@ h1,h2,h3 {
   overflow-wrap: anywhere
 }
 
-@media(min-width:1440px) {
-  .hero {
-    padding-block: 95px
+@media(min-width:761px) {
+  .publications-section .section-topline>div {
+    width: var(--section-rail);
+    text-align: center
   }
+  .publications-section .paper {
+    grid-template-columns: var(--section-rail) minmax(0,1fr);
+    gap: var(--section-gap)
+  }
+}
+
+.publications-section .section-topline {
+  margin-bottom: 20px
+}
+
+.publications-section .paper {
+  padding-block: 22px
+}
+
+.publications-section .paper:last-child {
+  padding-bottom: 0
+}
+
+@media(min-width:1440px) {
   .hero-copy {
     max-width: 660px
   }
@@ -985,6 +1032,15 @@ h1,h2,h3 {
 }
 
 @media(max-width:1000px) {
+  .news-scroll {
+    max-height: min(280px,65vh)
+  }
+  .social-links {
+    gap: 4px 16px
+  }
+  .social-links span[aria-hidden] {
+    display: none
+  }
   .portrait {
     width: 220px
   }
@@ -995,20 +1051,13 @@ h1,h2,h3 {
   .hero {
     grid-template-columns: minmax(0,1fr) 220px;
     gap: 55px;
-    padding-block: 65px
+    padding-block: 48px
   }
   .hero h1 {
     font-size: 78px
   }
   .portrait img {
     height: 275px
-  }
-  .research-section,.experience-section {
-    grid-template-columns: 230px minmax(0,1fr);
-    gap: 30px
-  }
-  .section-heading h2,.section-topline h2 {
-    font-size: 32px
   }
   .research-grid {
     gap: 16px
@@ -1029,9 +1078,9 @@ h1,h2,h3 {
 }
 
 @media(max-width:760px) {
-  .news-section {
+  .news-section,.research-section,.experience-section {
     grid-template-columns: 1fr;
-    gap: 22px
+    gap: 20px
   }
   .news-section .section-topline {
     flex-direction: row;
@@ -1067,7 +1116,7 @@ h1,h2,h3 {
   .hero {
     grid-template-columns: minmax(0,1fr) 160px;
     gap: 30px;
-    padding: 52px 0
+    padding: 40px 0
   }
   .hero h1 {
     font-size: 68px;
@@ -1096,21 +1145,14 @@ h1,h2,h3 {
   .current-focus {
     font-size: 14px
   }
-  .social-links {
-    gap: 16px;
-    font-size: 13px
-  }
+
   .button {
     padding: 9px 14px
   }
-  .research-section,.experience-section {
-    grid-template-columns: 1fr;
-    gap: 28px
-  }
   .section {
-    padding: 42px 0
+    padding: 32px 0
   }
-  .research-section .section-heading {
+  .section-heading {
     text-align: left
   }
   .section-heading h2 br {
@@ -1118,9 +1160,6 @@ h1,h2,h3 {
   }
   .section-intro {
     font-size: 15px
-  }
-  .section-heading h2,.section-topline h2 {
-    font-size: 32px
   }
   .section-heading .text-link {
     margin-top: 12px
@@ -1183,12 +1222,29 @@ h1,h2,h3 {
   }
 }
 
+@media(max-width:600px) {
+  .social-links {
+    justify-content: space-between;
+    gap: 4px 8px
+  }
+  .social-links .button {
+    flex-basis: 100%
+  }
+}
+
 @media(max-width:540px) {
   .paper-search input {
     font-size: 16px
   }
   .news-scroll {
-    padding: 14px 12px 14px 14px
+    max-height: min(302px,60vh);
+    padding: 12px 14px
+  }
+  .news-scroll .news-item {
+    column-gap: 7px
+  }
+  .news-scroll .news-label {
+    letter-spacing: .05em
   }
 
   .header-inner {
@@ -1264,9 +1320,7 @@ h1,h2,h3 {
   }
   .social-links {
     grid-row: 7;
-    margin-top: -12px;
-    gap: 21px;
-    font-size: 13px
+    margin-top: -12px
   }
   .research-grid {
     grid-template-columns: 1fr;
@@ -1294,9 +1348,6 @@ h1,h2,h3 {
     align-items: flex-start;
     flex-direction: column;
     gap: 16px
-  }
-  .section-topline h2,.section-heading h2 {
-    font-size: 32px
   }
   .news-item {
     grid-template-columns: 64px minmax(0,1fr);
@@ -1407,5 +1458,14 @@ h1,h2,h3 {
   }
   * {
     transition: none!important
+  }
+}
+
+@media(max-width:360px) {
+  .news-scroll .news-source span[aria-hidden] {
+    display: none
+  }
+  .news-scroll .news-label {
+    letter-spacing: 0
   }
 }

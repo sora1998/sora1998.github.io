@@ -6,7 +6,7 @@ Personal research website at **https://sora1998.github.io**, built with Jekyll a
 
 - **Bio, research, and education:** `_pages/about.md`
 - **News:** add an entry to `_data/news.yml`. The homepage shows the five most recent entries; `/news/` shows the full archive. Use a quoted ISO date, a short label, Markdown text, and a source URL. State paper-release and acceptance dates accurately.
-- **Publications:** add a Markdown file to `_publications/`. Use the existing front matter as a template: `title`, `authors`, `date`, `category`, `venue`, `paperurl`, `short_title`, `summary`, `topic`, and `selected`. Optional links are `codeurl` and `projecturl`. Set `selected: true` to feature a paper on the homepage; the four most recent selected entries appear automatically. Use `conferences` or `preprints` for the category. Keep existing `permalink` values when updating papers so incoming links continue to work.
+- **Publications:** add a Markdown file to `_publications/`. Use the existing front matter as a template: `title`, `authors`, `date`, `category`, `venue`, `paperurl`, `short_title`, `summary`, `topic`, and `selected`. Optional links are `codeurl` and `projecturl`. Set `selected: true` to feature a paper on the homepage; the four most recent selected entries appear automatically. Use `conferences` or `preprints` for the category. When the venue year differs from the release date, set `publication_year` to a quoted year such as `"2027"`. The homepage still sorts by release date. Keep existing `permalink` values when updating papers so incoming links continue to work.
 - **Contact and profiles:** `_config.yml` under `author`.
 - **Portrait:** `my_pho_v2.jpg`.
 

@@ -1,5 +1,5 @@
 <article class="paper" data-category="{{ include.paper.category }}" data-topic="{{ include.paper.topic | escape }}">
-  <div class="paper-side"><span class="paper-year">{{ include.paper.date | date: '%Y' }}</span><span class="paper-kind">{% if include.paper.category == 'conferences' %}Conference{% else %}Preprint{% endif %}</span></div>
+  <div class="paper-side"><span class="paper-year">{% if include.paper.publication_year %}{{ include.paper.publication_year }}{% else %}{{ include.paper.date | date: '%Y' }}{% endif %}</span><span class="paper-kind">{% if include.paper.category == 'conferences' %}Conference{% else %}Preprint{% endif %}</span></div>
   <div class="paper-body">
     <p class="paper-venue">{{ include.paper.venue | escape }}</p>
     <h3>{% if include.paper.linkless %}{{ include.paper.title | escape }}{% else %}<a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a>{% endif %}</h3>
