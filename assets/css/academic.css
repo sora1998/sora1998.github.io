@@ -747,6 +747,71 @@ h1,h2,h3 {
   margin-left: 30px
 }
 
+.reading-stats {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px
+}
+
+.reading-stats summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--accent);
+  padding-block: 10px;
+  list-style: none
+}
+
+.reading-stats summary::-webkit-details-marker {
+  display: none
+}
+
+.reading-stats summary svg {
+  vertical-align: -3px;
+  margin-right: 6px
+}
+
+.reading-stats summary:after {
+  content: '+';
+  margin-left: 8px
+}
+
+.reading-stats[open] summary:after {
+  content: '−'
+}
+
+.reading-stats ol,.stats-note {
+  max-width: 640px;
+  margin: 10px auto;
+  padding: 0
+}
+
+.reading-stats li,.stats-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px
+}
+
+.reading-stats li {
+  background: linear-gradient(to right,var(--soft-accent) var(--share),transparent var(--share));
+  border-radius: 6px;
+  margin-bottom: 6px;
+  padding: 7px 12px
+}
+
+.stats-note {
+  flex-wrap: wrap;
+  font-size: 13px
+}
+
+.stats-note button {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline
+}
+
 .site-footer {
   display: flex;
   justify-content: space-between;

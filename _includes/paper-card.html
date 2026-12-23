@@ -1,4 +1,4 @@
-<article class="paper" data-category="{{ include.paper.category }}" data-topic="{{ include.paper.topic | escape }}">
+<article class="paper" data-publication="{{ include.paper.url | relative_url | escape }}" data-category="{{ include.paper.category }}" data-topic="{{ include.paper.topic | escape }}">
   <div class="paper-side"><span class="paper-year">{{ include.year }}</span><span class="paper-kind">{% if include.paper.category == 'conferences' %}Conference{% else %}Preprint{% endif %}</span></div>
   <div class="paper-body">
     <p class="paper-venue">{{ include.paper.venue | escape }}</p>
