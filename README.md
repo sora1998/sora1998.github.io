@@ -39,3 +39,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 ```
 
 Changes pushed to `master` are built and published by GitHub Pages. Never add access tokens or local credential files to this repository.
+
+## Visitor map
+
+The academic footer loads FeedPulse on sora1998.github.io. The map shows the past 24 hours and the counter shows page views since installation. Both widgets use the same public site ID in `assets/visitors.html`. Keep the map script first so the widgets share one page view. The sandboxed frame uses no referrer and keeps the site’s page titles, URLs and storage separate from the widget. Requests to FeedPulse expose the browser’s IP address for approximate location. Remove the visitor slot in `_layouts/academic.html` to disable both widgets.
