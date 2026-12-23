@@ -17,8 +17,8 @@
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Enze Ma, home"><span class="brand-mark" aria-hidden="true">em.</span><span>Enze Ma</span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}#about">About</a>
-      <a href="{{ '/' | relative_url }}#research">Research</a>
       <a href="{{ '/' | relative_url }}#news"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
+      <a href="{{ '/' | relative_url }}#research">Research</a>
       <a href="{{ '/publications/' | relative_url }}"{% if page.url contains '/publication' %} aria-current="page"{% endif %}>Publications <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>

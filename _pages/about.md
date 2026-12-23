@@ -6,7 +6,7 @@ permalink: /
 ---
 <section class="hero" id="about" aria-labelledby="intro-title">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Ph.D. student · Computer Science</p>
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Ph.D. student · Computer&nbsp;Science</p>
     <h1 id="intro-title">Enze Ma</h1>
     <p class="hero-affiliation">University of Illinois Chicago</p>
     <div class="intro-text">
@@ -23,13 +23,13 @@ permalink: /
     </div>
   </div>
   <figure class="portrait">
-    <div class="portrait-frame"><img src="{{ '/my_pho_v2.jpg' | relative_url }}" alt="Enze Ma with a city skyline at sunset" width="864" height="1184" fetchpriority="high"></div>
+    <div class="portrait-frame"><a class="portrait-link" href="{{ '/my_pho_v2.jpg' | relative_url }}" aria-label="View full-size photo of Enze Ma"><img src="{{ '/my_pho_v2.jpg' | relative_url }}" alt="Enze Ma with a city skyline at sunset" width="864" height="1184" fetchpriority="high"></a></div>
     <figcaption><span class="portrait-caption-line" aria-hidden="true"></span> Based in Chicago, Illinois <span aria-hidden="true">↗</span></figcaption>
   </figure>
 </section>
 
 <section class="section news-section" id="news" aria-labelledby="news-title">
-  <div class="section-topline"><div><p class="eyebrow">01 / Latest updates</p><h2 id="news-title">News<span class="name-period">.</span></h2></div><a class="text-link" href="{{ '/news/' | relative_url }}">All updates <span aria-hidden="true">↗</span></a></div>
+  <div class="section-topline"><div><p class="eyebrow">01 / Latest updates</p><h2 id="news-title">News</h2></div><a class="text-link" href="{{ '/news/' | relative_url }}">All updates <span aria-hidden="true">↗</span></a></div>
   <div class="news-scroll" role="region" aria-labelledby="news-title" tabindex="0">
     {% include news-list.html %}
   </div>
@@ -50,8 +50,7 @@ permalink: /
 <section class="section publications-section" id="publications" aria-labelledby="papers-title">
   <div class="section-topline"><div><p class="eyebrow">03 / Selected work</p><h2 id="papers-title">Recent publications</h2></div><a class="text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a></div>
   <div class="paper-list">
-    {% assign selected_papers = site.publications | where: 'selected', true | sort: 'date' | reverse %}
-    {% for paper in selected_papers limit:4 %}{% include paper-card.html paper=paper %}{% endfor %}
+    {% include paper-list.html mode="home" %}
   </div>
 </section>
 

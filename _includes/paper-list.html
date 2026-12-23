@@ -1,0 +1,30 @@
+{% comment %}Order by venue year first, then by original release date within a year.{% endcomment %}
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% if include.mode == 'home' %}
+  {% assign papers = papers | where: 'selected', true %}
+{% endif %}
+{% capture years %}{% for paper in papers %}{% assign release_year = paper.date | date: '%Y' %}{{ paper.publication_year | default: release_year }},{% endfor %}{% endcapture %}
+{% assign years = years | split: ',' | uniq | sort | reverse %}
+{% assign shown = 0 %}
+{% for year in years %}
+  {% if include.mode == 'archive' %}
+    <section class="publication-year" aria-labelledby="year-{{ year }}">
+      <h2 id="year-{{ year }}">{{ year }}</h2>
+      <div class="paper-list">
+  {% endif %}
+  {% for paper in papers %}
+    {% assign release_year = paper.date | date: '%Y' %}
+    {% assign paper_year = paper.publication_year | default: release_year | append: '' %}
+    {% if paper_year == year %}
+      {% include paper-card.html paper=paper year=year %}
+      {% assign shown = shown | plus: 1 %}
+      {% if include.mode == 'home' and shown >= 4 %}{% break %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if include.mode == 'archive' %}
+      </div>
+    </section>
+  {% elsif shown >= 4 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
