@@ -65,3 +65,16 @@ permalink: /
 </section>
 
 <section class="contact-section" aria-labelledby="contact-title"><div><p class="eyebrow">Let's connect</p><h2 id="contact-title">Good research starts <br>with a conversation.</h2><p>Always happy to talk about research, collaborations, or an interesting idea.</p></div><a class="contact-link" href="mailto:{{ site.author.email }}">{{ site.author.email }} <span aria-hidden="true">↗</span></a></section>
+
+<section id="visitors" aria-label="Visit map">
+  <div id="visitor-slot" data-src="{{ '/assets/visitors.html' | relative_url }}?v={{ site.time | date: '%s' }}"></div>
+  <div class="visitor-fallback">
+    <img src="{{ '/assets/world.svg' | relative_url }}" alt="" width="720" height="320">
+    <div>
+      <h2>Visit map</h2>
+      <p role="status">Enable JavaScript for live visitor statistics.</p>
+      <button type="button" hidden>Retry</button>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/visitors.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

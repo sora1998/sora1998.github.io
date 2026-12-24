@@ -23,19 +23,6 @@
     </nav>
   </div></header>
   <main id="main" class="shell" tabindex="-1">{{ content }}</main>
-  {% if page.url == '/' %}
-  <section id="visitors" class="shell" aria-label="Site visitors">
-    <div id="visitor-slot" data-src="{{ '/assets/visitors.html' | relative_url }}?v={{ site.time | date: '%s' }}"></div>
-    <div class="visitor-fallback">
-      <img src="{{ '/assets/world.svg' | relative_url }}" alt="" width="720" height="320">
-      <div>
-        <h2>Site visitors</h2>
-        <p role="status">Enable JavaScript for live visitor statistics.</p>
-        <button type="button" hidden>Retry</button>
-      </div>
-    </div>
-  </section>
-  {% endif %}
   <footer class="site-footer shell">
     <a class="footer-name" href="{{ '/' | relative_url }}">Enze Ma<span>Computer Science · UIC</span></a>
     <p>© {{ site.time | date: '%Y' }} Enze Ma</p>

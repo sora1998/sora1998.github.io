@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://feed-pulse.com 'unsafe-inline'; connect-src https://feed-pulse.com; style-src 'unsafe-inline'; img-src data: https://feed-pulse.com; base-uri 'none'; form-action 'none'">
-  <title>Enze Ma · Visitors</title>
+  <title>Enze Ma · Visit map</title>
   <style>
     body {
       margin: 0;
@@ -31,6 +31,20 @@
 <body>
   <div class="map"><script defer src="https://feed-pulse.com/api/embed/visitor-globe.js?site_id=0e2a0d5b-128a-4222-a94f-1d14019fc956&amp;map=flat&amp;theme=ivory&amp;w=380&amp;h=208"></script></div>
   <script>
+    // FeedPulse's map count includes repeat visits. Keep both labels accurate on refresh.
+    function describeVisits(element, attribute) {
+      function update() {
+        const original = attribute ? element.getAttribute(attribute) || '' : element.textContent;
+        const text = original.replace(/\bvisitors?\b/gi, word => word.endsWith('s') ? 'visits' : 'visit')
+          .replace(' · last 24h · live globe', ' in the last 24 hours');
+        if (text === original) return;
+        if (attribute) element.setAttribute(attribute, text);
+        else element.textContent = text;
+      }
+      new MutationObserver(update).observe(element, attribute ? {attributeFilter: [attribute]} : {childList: true});
+      update();
+    }
+
     function reportSize() {
       if (!document.querySelector('canvas')) return;
       parent.postMessage({type: 'visitor-height', height: document.body.offsetHeight}, '*');
@@ -42,6 +56,11 @@
         parent.postMessage({type: 'visitor-unavailable'}, '*');
         return;
       }
+      const label = document.querySelector('[data-fp-globe-label]');
+      if (label) {
+        describeVisits(label);
+      }
+      describeVisits(document.querySelector('canvas'), 'aria-label');
       reportSize();
     });
   </script>
