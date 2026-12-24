@@ -10,74 +10,27 @@
   <style>
     body {
       margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 40px;
       text-align: center;
       font: 14px/1.5 system-ui, sans-serif;
       color: #182b49;
     }
-    .map { width: min(100%, 408px) }
-    .map:not(:has(canvas)) { display: none }
+    .map { width: min(100%, 408px); margin: auto }
     .map canvas { height: auto !important }
-    .totals { padding: 12px 0; max-width: 100% }
-    h2 {
-      margin: 0 0 16px;
-      font: 30px/1.15 Georgia, serif;
-      letter-spacing: -.7px;
-    }
-    .views {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      padding: 10px 20px;
-      border-radius: 32px;
-      color: #486984;
-      background: #e8f0f8;
-      border: 1px solid #d2e2ef;
-    }
-    .views strong {
+    [data-fp-globe-label] {
+      margin-top: 4px !important;
       color: #00629b;
-      font: 600 26px/1.2 system-ui, sans-serif;
+      font-size: clamp(13px, 4.7vw, 16px) !important;
+      letter-spacing: normal !important;
+      text-transform: none !important;
+      text-wrap: pretty;
       font-variant-numeric: tabular-nums;
     }
     [data-fp-globe] a { font-size: 11px !important; letter-spacing: .04em !important }
-    @media (max-width: 675px) {
-      body { flex-direction: column; gap: 0 }
-      .map { order: 2 }
-      h2 { font-size: 26px; margin-bottom: 12px }
-      .totals { padding-bottom: 0 }
-    }
   </style>
 </head>
 <body>
-  <!-- The map records visits and provides the shared FeedPulse attribution. -->
-  <div class="map"><script id="map-script" defer src="https://feed-pulse.com/api/embed/visitor-globe.js?site_id=0e2a0d5b-128a-4222-a94f-1d14019fc956&amp;map=flat&amp;theme=ivory&amp;w=380&amp;h=208"></script></div>
-  <div class="totals">
-    <h2>Site visitors</h2>
-    <p class="views"><strong id="total">…</strong> <span>Page views</span></p>
-  </div>
+  <div class="map"><script defer src="https://feed-pulse.com/api/embed/visitor-globe.js?site_id=0e2a0d5b-128a-4222-a94f-1d14019fc956&amp;map=flat&amp;theme=ivory&amp;w=380&amp;h=208"></script></div>
   <script>
-    const site = new URL(document.getElementById('map-script').src).searchParams.get('site_id');
-    const total = document.getElementById('total');
-    const endpoint = 'https://feed-pulse.com/api/widget/hits/' + encodeURIComponent(site) +
-      '?base=0&reset_at=0&reset_to=0';
-
-    async function refreshViews() {
-      try {
-        const response = await fetch(endpoint, {credentials: 'omit'});
-        if (!response.ok) throw new Error('Page views unavailable');
-        const {total: count} = await response.json();
-        if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid page views');
-        total.textContent = count.toLocaleString('en-US');
-      } catch {
-        if (total.textContent === '…') total.textContent = '—';
-      }
-    }
-
     function reportSize() {
       if (!document.querySelector('canvas')) return;
       parent.postMessage({type: 'visitor-height', height: document.body.offsetHeight}, '*');
@@ -90,8 +43,6 @@
         return;
       }
       reportSize();
-      refreshViews();
-      setInterval(() => { if (!document.hidden) refreshViews(); }, 30000);
     });
   </script>
 </body>

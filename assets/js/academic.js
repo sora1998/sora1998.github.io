@@ -48,9 +48,9 @@
 
   function load() {
     retry.hidden = true;
-    status.textContent = 'Loading the visitor map and page views…';
+    status.textContent = 'Loading the visitor map…';
     frame = document.createElement('iframe');
-    frame.title = 'Worldwide visitors in the past 24 hours and total page views since installation';
+    frame.title = 'Homepage visitors in the past 24 hours';
     frame.sandbox = 'allow-scripts allow-popups allow-popups-to-escape-sandbox';
     frame.referrerPolicy = 'no-referrer';
     frame.src = slot.dataset.src;
