@@ -34,11 +34,21 @@ authors:
   - Tianmin Shu
   - Zhiting Hu
   - Zhen Wang
+figure:
+  image: "2026-mind2dialogue-fig2.png"
+  width: 1801
+  height: 928
+  number: 2
+  source: "https://arxiv.org/pdf/2609.15972v3#page=4"
+  alt: "A user simulator and an Oracle assistant share an evolving user state. The training pipeline creates separate views for the teacher and student."
+  caption: "The teacher can see the user’s changing state. The student learns from the resulting conversation without seeing that state."
 ---
 
 ### Overview
 
 **Mind2Dialogue** generates training conversations using a user simulator and an Oracle assistant that share an evolving simulated mental state. Models learn from the Oracle's responses while receiving only the user's persona and conversation history, without access to the simulated state. Evaluation covers personalization and reasoning about beliefs and actions.
+
+{% include paper-figure.html %}
 
 Accepted to **[ICLR 2027](https://wannabeyourfriend.github.io/mind2dialogue/)**. The paper was also accepted to the **BiAlign and [UserSim](https://usersim-workshop.github.io/) workshops at NeurIPS 2026** (non-archival).
 

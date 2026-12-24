@@ -18,11 +18,21 @@ authors:
   - Enze Ma
   - Yunyue Su
   - Philip S. Yu
+figure:
+  image: "2026-sycophancy-fig1.png"
+  width: 1036
+  height: 783
+  number: 1
+  source: "https://aclanthology.org/2026.findings-emnlp.1208.pdf#page=1"
+  alt: "In one exchange a model abandons a correct answer after a challenge. In another it corrects a wrong answer after seeing evidence."
+  caption: "Both replies change. Only the second user gives the model evidence that warrants a correction."
 ---
 
 ### Overview
 
 This work separates answer changes caused by unsupported user pressure from corrections justified by new evidence. A two-turn evaluation shows that reducing the former can also impair the latter across training-time and inference-time interventions. Mechanistic analyses identify overlapping internal components, motivating interventions that preserve evidence-based updating while reducing sycophancy.
+
+{% include paper-figure.html %}
 
 Published in **Findings of EMNLP 2026**, pages 25499–25515.
 

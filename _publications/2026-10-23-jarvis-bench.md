@@ -89,11 +89,21 @@ authors:
 - Philip S. Yu
 paperurl: https://arxiv.org/abs/2611.40844
 codeurl: https://github.com/AgentMemoryWorld/JARVIS-Bench
+figure:
+  image: "2026-jarvis-bench-fig1.png"
+  width: 1801
+  height: 968
+  number: 1
+  source: "https://arxiv.org/pdf/2611.40844v1#page=1"
+  alt: "Daily logs connect app activity, mood, and location to examples of user feedback and requests for assistance."
+  caption: "A daily log links what someone was doing to moments when they wanted help from an agent."
 ---
 
 ### Overview
 
 **JARVIS-Bench** evaluates personal intelligence agents using 28–44 days of multimodal daily traces, structured personas, and preference surveys. Real observations anchor synthetic expansions of user histories. The benchmark covers implicit preference reasoning, proactive help prediction, emotion-aware modeling, and cross-domain transfer under different memory conditions.
+
+{% include paper-figure.html %}
 
 Published at **NeurIPS 2026 (Evaluations & Datasets Track)**. The paper, code, and dataset are publicly available.
 

@@ -21,11 +21,21 @@ authors:
   - Yucheng Jin
   - Katrien Verbert
   - Zhao Wang
+figure:
+  image: "2026-persona-effects-fig1.png"
+  width: 1801
+  height: 624
+  number: 1
+  source: "https://arxiv.org/pdf/2609.32758v1#page=2"
+  alt: "A persona description feeds two models. Separate comparisons test new questions, prompt formats, and agreement with people’s survey answers."
+  caption: "A persona may change a model’s answers consistently and still fail to predict how people answer the same questions."
 ---
 
 ### Overview
 
 This study examines whether patterns learned from persona prompts predict responses to new questions and remain useful when the model or prompt changes. Across 57 attributes, three behavioral domains, and seven pairs of language models, predictable persona effects do not necessarily transfer reliably. The analysis separates transfer from gains due to calibration on the target setting.
+
+{% include paper-figure.html %}
 
 ### Resources
 

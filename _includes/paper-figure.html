@@ -1,0 +1,14 @@
+{% assign figure = page.figure %}
+{% if figure %}
+{% assign image_url = figure.image | prepend: '/images/papers/' | relative_url %}
+<figure class="paper-figure">
+  <a class="figure-image" href="{{ image_url }}" title="View full-size figure">
+    <img src="{{ image_url }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" decoding="async">
+  </a>
+  <figcaption>
+    <a class="figure-source" href="{{ figure.source | escape }}" aria-label="Figure {{ figure.number }} in the original paper">Figure {{ figure.number }} <span aria-hidden="true">↗</span></a>
+    <span>{{ figure.caption | escape }}</span>
+    <a class="figure-expand" href="{{ image_url }}">Full size <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M14 2l-5 5M6 14H2v-4m0 4 5-5"/></svg></a>
+  </figcaption>
+</figure>
+{% endif %}
